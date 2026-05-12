@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Quotes</title>
+    <style>
+        .quote-card {
+         height: 100vh;
+            border-radius: 20px;
+    background-size: cover;
+    background-position: center;
+    transition: background-image 0.5s ease-in-out; /* Smooth transition */
+    overflow: hidden;
+    margin: 50px auto;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.overlay {
+    background: rgba(0, 0, 0, 0.5); /* Image ke upar halka andhera taaki text dikhe */
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.content { color: rgb(237, 226, 226); padding: 20px; }
+
+#quote-text { font-size: 1.5rem; font-style: italic; margin-bottom: 10px; }
+
+button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 25px;
+    background: #ff4757;
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+button:hover { background: #ff6b81; transform: scale(1.05); }
+    </style>
+</head>
+<body>
+<div class="quote-card" id="background">
+    <div class="overlay">
+        <div class="content">
+            <p id="TextQuote"></p>
+            <h3 id="author"></h3>
+            <button id="btn">Next Inspiration</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    const quoteData = [
+    {
+        text: "The mountains are calling and I must go.",
+        img: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800"
+    },
+    {
+        text: "The ocean stirs the heart, inspires the imagination.",
+        img: "https://thumbs.dreamstime.com/b/ocean-wave-14582420.jpg"
+    },
+    {
+        text: "In every walk with nature, one receives far more than he seeks.",
+        img: "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=800"
+    }
+    ,
+    {
+    text: "Your time is limited, so don't waste it living someone else's life.",
+    img: "https://t4.ftcdn.net/jpg/07/18/62/85/360_F_718628569_OaGQl5mfRC9tnEiVXxwfjl2kDlMnAGMH.jpg"
+},
+{
+    text: "Hardships often prepare ordinary people for an extraordinary destiny.",
+    img: "https://images.unsplash.com/photo-1519750783826-e2420f4d687f?auto=format&fit=crop&w=800"
+},
+{
+    text: "Believe you can and you're halfway there.",
+    img: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800"
+}
+];
+
+const cardBg = document.getElementById('background');
+const quoteText = document.getElementById('TextQuote');
+const quoteAuthor = document.getElementById('author');
+const btn = document.getElementById('btn');
+
+function updateQuote() {
+    const index = Math.floor(Math.random() * quoteData.length);
+    const selected = quoteData[index];
+
+
+    quoteText.innerText = `"${selected.text}"`;
+  
+    cardBg.style.backgroundImage = `url('${selected.img}')`;
+}
+
+
+updateQuote();
+
+btn.addEventListener('click', updateQuote);
+</script>
+</body>
+</html>
